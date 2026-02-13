@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* ── Fuentes Pixel ── */
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-retro: "VT323", monospace;
+
+  /* Paleta atardecer lofi */
+  --color-sunset-dark: #1a0a2e;
+  --color-sunset-purple: #3d1a6e;
+  --color-sunset-magenta: #6b2fa0;
+  --color-sunset-pink: #c85a97;
+  --color-sunset-orange: #e8845c;
+  --color-sunset-gold: #f5c34b;
+  --color-sunset-sky: #f09590;
+
+  --color-window-bg: #fff8f0;
+  --color-window-title: #c85a97;
+  --color-window-border: #6b2fa0;
+  --color-folder-yellow: #e8d44d;
+
+  --color-pixel-btn: #c85a97;
+  --color-pixel-btn-hover: #a8346f;
+  --color-pixel-btn-shadow: #6b2fa0;
+
+  /* Animaciones */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-cloud-slow: cloudMove 60s linear infinite;
+  --animate-cloud-fast: cloudMove 35s linear infinite;
+  --animate-spin-vinyl: spinVinyl 4s linear infinite;
+  --animate-twinkle: twinkle 2s ease-in-out infinite;
+  --animate-bounce-icon: bounceIcon 0.4s ease;
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-pulse-heart: pulseHeart 1.2s ease-in-out infinite;
+}
+
+/* ── Keyframes ── */
+@keyframes cloudMove {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120vw); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes bounceIcon {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes starFill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* ── Estilos base ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "VT323", monospace;
+  background: #1a0a2e;
+  overflow-x: hidden;
+}
+
+/* ── Pixel button ── */
+.pixel-btn {
+  font-family: "Press Start 2P", monospace;
+  background: #c85a97;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-size: 12px;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    4px 4px 0 #6b2fa0,
+    inset -2px -2px 0 rgba(0,0,0,0.2),
+    inset 2px 2px 0 rgba(255,255,255,0.2);
+  transition: all 0.1s ease;
+  letter-spacing: 1px;
+}
+
+.pixel-btn:hover {
+  background: #a8346f;
+  transform: translate(2px, 2px);
+  box-shadow:
+    2px 2px 0 #6b2fa0,
+    inset -2px -2px 0 rgba(0,0,0,0.2),
+    inset 2px 2px 0 rgba(255,255,255,0.2);
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* ── Ventana estilo retro ── */
+.retro-window {
+  background: #fff8f0;
+  border: 3px solid #6b2fa0;
+  box-shadow:
+    6px 6px 0 rgba(107, 47, 160, 0.4),
+    inset 0 0 0 1px rgba(107, 47, 160, 0.2);
+  overflow: hidden;
+}
+
+.retro-window-title {
+  background: linear-gradient(90deg, #c85a97, #6b2fa0);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  color: white;
+  user-select: none;
+}
+
+.retro-window-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.retro-window-controls span {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.5);
+  font-size: 7px;
+  text-align: center;
+  line-height: 8px;
+  cursor: pointer;
+}
+
+/* ── Carpeta pixelada ── */
+.pixel-folder {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pixel-folder:hover {
+  animation: bounceIcon 0.4s ease;
+}
+
+/* ── Vinilo giratorio ── */
+.vinyl-spin {
+  animation: spinVinyl 4s linear infinite;
+}
+
+/* ── Scrollbar retro ── */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #3d1a6e;
+  border: 2px solid #6b2fa0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c85a97;
+  border: 2px solid #6b2fa0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8346f;
+}
+
+/* ── Transición de pantallas ── */
+.screen-enter {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* ── Flores/destellos del fondo ── */
+.ground-sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
