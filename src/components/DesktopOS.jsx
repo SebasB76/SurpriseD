@@ -29,7 +29,7 @@ export default function DesktopOS() {
           💖 Nuestro Amor OS v1.0
         </span>
         <span className="font-retro text-sm text-white/60">
-          14 de Febrero, 2026
+          12 de Febrero, 2026
         </span>
       </div>
 
